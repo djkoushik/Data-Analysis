@@ -1,0 +1,21 @@
+agg_functions = {
+    "Age": "max",
+    "Gender": "last",
+    "Education_Level": "last",
+    "Income": "last",
+    "Joining Designation": "last",
+    "Grade": "last",
+    "Total Business Value": "sum",
+    "Quarterly Rating": "last",
+    "LastWorkingDate": "last",
+    "City": "last",
+    "Dateofjoining": "last",
+    "Churn": "last"
+}
+
+
+grouped_df = df.groupby(["Driver_ID", "MMM-YY"]).aggregate(agg_functions).sort_index(ascending = [True, True])
+grouped_df.head()
+
+
+cols = X_train.drop(columns=['Number_Of_WorkingDays']).columns
